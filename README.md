@@ -1,4 +1,4 @@
-﻿# Secure Chat
+# Secure Chat
 
 A real-time, end-to-end encrypted chat app built with React, TypeScript, Vite, and Supabase.
 
@@ -55,26 +55,45 @@ Users join a room using a `Room ID + Password`. The password is never stored dir
 ```bash
 git clone https://github.com/<your-username>/secure-chat.git
 cd secure-chat
-2) Install dependencies
+```
+
+### 2) Install dependencies
+
+```bash
 npm install
-3) Configure environment variables
+```
 
-Create a .env file in the root:
+### 3) Configure environment variables
 
+Create a `.env` file in the root:
+
+```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-4) Run development server
+```
+
+### 4) Run development server
+
+```bash
 npm run dev
+```
 
 Visit:
 
+```text
 http://localhost:5173
-Available Scripts
-npm run dev — Start Vite dev server
-npm run build — Type-check and build production bundle
-npm run preview — Preview production build
-npm run lint — Run ESLint
-Supabase Schema (Example)
+```
+
+## Available Scripts
+
+- `npm run dev` - Start Vite dev server
+- `npm run build` - Type-check and build production bundle
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## Supabase Schema (Example)
+
+```sql
 create table if not exists public.private_rooms (
   room_id text primary key,
   salt text not null,
@@ -96,6 +115,8 @@ create index if not exists private_messages_room_id_idx
 
 create index if not exists private_messages_expires_at_idx
   on public.private_messages(expires_at);
-Supabase Realtime Notes
+```
 
-Enable Realtime for public.private_messages so new messages stream instantly to connected clients.
+## Supabase Realtime Notes
+
+Enable Realtime for `public.private_messages` so new messages stream instantly to connected clients.
